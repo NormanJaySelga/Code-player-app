@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Code Player - Improved</title>
+
+    <!-- Google Font -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+
+    <!-- jQuery UI -->
+    <link rel="stylesheet" href="https://code.jquery.com/ui/1.12.1/themes/base/jquery-ui.css">
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <script src="https://code.jquery.com/ui/1.12.1/jquery-ui.js"></script>
+
+    <style>
+        /* RESET */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: #1e1e2f;
+            color: white;
+        }
+
+        #container {
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* TITLE BAR */
+        #titlebar {
+            background: #111827;
+            padding: 15px 25px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 2px solid #2d3748;
+        }
+
+        #title {
+            font-size: 20px;
+            font-weight: 700;
+            color: #60a5fa;
+        }
+
+        #run {
+            padding: 8px 18px;
+            background: #3b82f6;
+            border: none;
+            border-radius: 8px;
+            color: white;
+            font-weight: 600;
+            cursor: pointer;
+            transition: 0.3s ease;
+        }
+
+        #run:hover {
+            background: #2563eb;
+            transform: translateY(-2px);
+        }
+
+        /* TABS */
+        #tabs {
+            flex: 1;
+            background: #1e1e2f;
+        }
+
+        .ui-tabs .ui-tabs-nav {
+            background: #111827;
+            border: none;
+            padding: 10px;
+        }
+
+        .ui-tabs .ui-tabs-nav li {
+            background: #374151;
+            border: none;
+            border-radius: 8px;
+            margin-right: 8px;
+        }
+
+        .ui-tabs .ui-tabs-nav li a {
+            color: white;
+            font-weight: 500;
+        }
+
+        .ui-tabs .ui-tabs-nav li.ui-tabs-active {
+            background: #3b82f6;
+        }
+
+        /* CODE CONTAINER */
+        .codecontainer {
+            height: calc(100vh - 120px);
+            padding: 20px;
+        }
+
+        .containerTitle {
+            display: block;
+            font-weight: 600;
+            margin-bottom: 10px;
+            color: #60a5fa;
+        }
+
+        textarea.code {
+            width: 100%;
+            height: 85%;
+            background: #0f172a;
+            color: #f8fafc;
+            border: 1px solid #334155;
+            border-radius: 10px;
+            padding: 15px;
+            font-family: monospace;
+            font-size: 14px;
+            resize: none;
+            outline: none;
+        }
+
+        textarea.code:focus {
+            border: 1px solid #3b82f6;
+        }
+
+        /* RESULT */
+        .resultContainer {
+            height: 90%;
+        }
+
+        #resultFrame {
+            width: 100%;
+            height: 100%;
+            border: none;
+            background: white;
+            border-radius: 10px;
+        }
+
+        /* SCROLLBAR */
+        textarea.code::-webkit-scrollbar {
+            width: 8px;
+        }
+
+        textarea.code::-webkit-scrollbar-thumb {
+            background: #3b82f6;
+            border-radius: 10px;
+        }
+
+        /* RESPONSIVE */
+        @media (max-width: 768px) {
+            #titlebar {
+                flex-direction: column;
+                gap: 10px;
+            }
+
+            #title {
+                font-size: 18px;
+            }
+        }
+    </style>
+
+    <script>
+        $(function() {
+            $("#tabs").tabs();
+
+            $("#run").click(function() {
+                $('#resultFrame').contents().find('html').html(
+                    "<style>" + $('#css').val() + "</style>" + $("#html").val()
+                );
+
+                document.getElementById('resultFrame').contentWindow.eval($('#js').val());
+            });
+        });
+    </script>
+</head>
+
+<body>
+
+<div id="container">
+
+    <div id="titlebar">
+        <div id="title">Code Player</div>
+        <button id="run">Run</button>
+    </div>
+
+    <div id="tabs">
+        <ul>
+            <li><a href="#htmlContainer">HTML</a></li>
+            <li><a href="#cssContainer">CSS</a></li>
+            <li><a href="#jsContainer">JS</a></li>
+            <li><a href="#resultContainer">Result</a></li>
+        </ul>
+
+        <div class="codecontainer" id="htmlContainer">
+            <span class="containerTitle">HTML</span>
+            <textarea class="code" id="html">
+<div id="test">Hello World</div>
+            </textarea>
+        </div>
+
+        <div class="codecontainer" id="cssContainer">
+            <span class="containerTitle">CSS</span>
+            <textarea class="code" id="css">
+#test {
+    background: green;
+    color: white;
+    padding: 20px;
+    text-align: center;
+}
+            </textarea>
+        </div>
+
+        <div class="codecontainer" id="jsContainer">
+            <span class="containerTitle">JavaScript</span>
+            <textarea class="code" id="js">
+alert("Code Player is Working!");
+            </textarea>
+        </div>
+
+        <div class="codecontainer" id="resultContainer">
+            <span class="containerTitle">Result</span>
+            <div class="resultContainer">
+                <iframe id="resultFrame"></iframe>
+            </div>
+        </div>
+
+    </div>
+
+</div>
+
+</body>
+</html>
